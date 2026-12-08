@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدرسه هوشمند</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f7fc;color:#172033;line-height:1.85}
+header{background:linear-gradient(120deg,#172554,#2563eb);color:#fff;padding:22px max(4vw,16px) 30px}nav,main{max-width:1100px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.logo{font-weight:bold;font-size:22px}nav a{color:#eaf1ff;text-decoration:none;margin:0 7px;font-size:13px}.hero{max-width:1100px;margin:25px auto 0}.hero h1{font-size:clamp(25px,4vw,38px);margin:0}.hero p{color:#dbeafe;margin:7px 0}
+main{padding:22px 16px 50px}.panel,.card{background:#fff;border:1px solid #e3eaf4;border-radius:17px;padding:18px;box-shadow:0 5px 18px #17255408;margin-bottom:14px}
+h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted,small{color:#64748b;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 16px;font-weight:bold}.tab{background:#e7eefb;color:#25416f}.tab.active,.primary{background:#2563eb;color:white}.secondary{background:#eaf1ff;color:#1d4ed8}
+form{display:grid;gap:10px;margin-top:12px}input,select,textarea{width:100%;font:inherit;padding:11px;border:1px solid #d9e2ef;border-radius:10px;background:white}textarea{min-height:82px;resize:vertical}label{font-size:13px;font-weight:bold}.field{display:grid;gap:4px}.item{border:1px solid #e6ebf3;border-radius:12px;padding:12px;margin-top:9px}.badge{display:inline-block;padding:3px 9px;border-radius:30px;background:#eff6ff;color:#1d4ed8;font-size:11px}.notice{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:12px;padding:12px;font-size:12px;margin-top:12px}.hidden{display:none!important}.rolebox{display:flex;align-items:center;gap:10px}.rolebox b{font-size:14px}.stat{padding:12px;background:#f8faff;border-radius:12px}.stat strong{font-size:24px;color:#1d4ed8;display:block}
+footer{text-align:center;color:#718096;padding:25px;font-size:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}@media(max-width:430px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><nav><div class="logo">🎓 مدرسه هوشمند</div><div><a href="#subjects">درس‌ها</a><a href="#workspace">پنل‌ها</a><a href="#daily">تکالیف روزانه</a></div></nav>
+<div class="hero"><h1>همه درس‌ها، تکالیف و نمونه‌سؤال‌ها در یک جا</h1><p>هر معلم برای درس خودش تکلیف روزانه و نمونه‌سؤال قرار می‌دهد؛ دانش‌آموزان پاسخ را برای سرگروه می‌فرستند و سرگروه گزارش می‌دهد.</p></div></header>
+<main>
+<section id="subjects" class="panel"><h2>📚 درس‌ها و معلم‌ها</h2><div class="grid" id="subjectCards"></div></section>
+<section id="workspace" class="panel"><h2>ورود به پنل‌ها</h2><p class="muted">در این نمونه می‌توانی نقش‌ها را برای دیدن امکانات جابه‌جا کنی. در سامانه واقعی هر معلم فقط پنل درس خودش را با حساب اختصاصی باز می‌کند.</p>
+<div class="tabs"><button class="tab active" data-role="teacher">پنل معلم درس</button><button class="tab" data-role="student">پنل دانش‌آموز</button><button class="tab" data-role="leader">پنل سرگروه</button></div>
+<div id="teacher" class="role">
+<div class="card"><h3>👩‍🏫 پنل اختصاصی معلم</h3>
+<div class="field"><label>درس خود را انتخاب کن</label><select id="teacherSubject"></select></div>
+<div class="notice">هر درس معلم جداگانه دارد. معلم پس از ورود به حساب خودش، فقط تکالیف و نمونه‌سؤال‌های همان درس را مدیریت می‌کند.</div>
+<div class="two">
+<div class="card"><h3>🗓️ ثبت تکلیف روزانه</h3><form id="dailyForm">
+<div class="field"><label>تاریخ تکلیف</label><input id="dailyDate" type="date" required></div>
+<div class="field"><label>عنوان تکلیف</label><input id="dailyTitle" required placeholder="مثلاً تمرین صفحه ۴۲"></div>
+<div class="field"><label>توضیحات</label><textarea id="dailyDesc" placeholder="شرح تکلیف یا شماره سؤال‌ها"></textarea></div>
+<button class="primary">انتشار تکلیف روزانه</button></form><div id="dailyMsg" class="notice hidden"></div></div>
+<div class="card"><h3>📝 افزودن نمونه‌سؤال</h3><form id="questionForm">
+<div class="field"><label>عنوان مجموعه سؤال</label><input id="questionTitle" required placeholder="مثلاً نمونه‌سؤال فصل دوم"></div>
+<div class="field"><label>سؤال‌ها و توضیحات</label><textarea id="questionText" required placeholder="سؤال‌ها را اینجا بنویس..."></textarea></div>
+<button class="primary">انتشار نمونه‌سؤال</button></form><div id="questionMsg" class="notice hidden"></div></div>
+</div>
+</div></div>
+<div id="student" class="role hidden"><div class="card"><h3>👨‍🎓 پنل دانش‌آموز</h3>
+<div class="two"><div class="field"><label>نام دانش‌آموز</label><input id="studentName" placeholder="نام و نام خانوادگی"></div><div class="field"><label>نام گروه</label><input id="studentGroup" placeholder="مثلاً گروه یک"></div></div>
+<h3 style="margin-top:18px">تکالیف روزانه</h3><div id="dailyList"></div><h3 style="margin-top:18px">نمونه‌سؤال‌ها</h3><div id="questionList"></div>
+<form id="submissionForm"><h3>📤 ارسال پاسخ برای سرگروه</h3><div class="field"><label>درس</label><select id="submissionSubject"></select></div><div class="field"><label>تکلیف</label><select id="submissionTask"></select></div><div class="field"><label>پاسخ</label><textarea id="submissionText" required placeholder="پاسخت را بنویس..."></textarea></div><button class="primary">ارسال پاسخ</button></form><div id="studentMsg" class="notice hidden"></div>
+</div></div>
+<div id="leader" class="role hidden"><div class="card"><h3>👥 پنل سرگروه</h3><div class="field"><label>نام گروه</label><input id="leaderGroup" placeholder="مثلاً گروه یک"></div><div id="leaderItems"></div><button class="primary" id="reportBtn">ارسال گزارش به معلم</button><div id="leaderMsg" class="notice hidden"></div></div></div>
+</section>
+<section id="daily" class="panel"><h2>📌 آخرین تکالیف و نمونه‌سؤال‌ها</h2><div id="allContent" class="muted">هنوز محتوایی منتشر نشده است.</div></section>
+<div class="notice">توجه: این نسخه نمایشی است و اطلاعات را فقط در مرورگر همین دستگاه نگه می‌دارد. برای استفاده واقعی از چند گوشی، باید سامانه به سرور و پایگاه داده آنلاین وصل شود؛ حساب‌های معلم، دانش‌آموز و سرگروه نیز باید امن ساخته شوند. این فایل به‌تنهایی ورود اینترنتی و ارسال واقعی فایل را فراهم نمی‌کند.</div>
+</main><footer>مدرسه هوشمند 🌱 — با هم یاد می‌گیریم و پیشرفت می‌کنیم</footer>
+<script>
+const subjects=['ریاضی','علوم','مطالعات اجتماعی','عربی','از من تا خدا','فارسی','زبان انگلیسی','نگارش'];
+const key='smartSchoolSubjectsDemo';let data={daily:[],questions:[],submissions:[],reports:[]};
+try{data={...data,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(e){}
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function show(id,t){$(id).textContent=t;$(id).classList.remove('hidden')}
+function fillSelect(id,all=true){$(id).innerHTML=(all?['همه درس‌ها',...subjects]:subjects).map(s=>`<option>${esc(s)}</option>`).join('')}
+$('subjectCards').innerHTML=subjects.map((s,i)=>`<div class="card"><div class="rolebox"><span style="font-size:25px">${['➗','🔬','🌍','🕌','📗','📖','🇬🇧','✍️'][i]}</span><div><b>${s}</b><br><small>پنل اختصاصی معلم ${s}</small></div></div></div>`).join('');
+fillSelect('teacherSubject',false);fillSelect('submissionSubject',false);
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.role').forEach(x=>x.classList.add('hidden'));$(b.dataset.role).classList.remove('hidden')});
+$('dailyForm').onsubmit=e=>{e.preventDefault();data.daily.unshift({subject:$('teacherSubject').value,date:$('dailyDate').value,title:$('dailyTitle').value,desc:$('dailyDesc').value});save();show('dailyMsg','تکلیف روزانه برای درس انتخاب‌شده منتشر شد.');e.target.reset()};
+$('questionForm').onsubmit=e=>{e.preventDefault();data.questions.unshift({subject:$('teacherSubject').value,title:$('questionTitle').value,text:$('questionText').value});save();show('questionMsg','نمونه‌سؤال برای درس انتخاب‌شده منتشر شد.');e.target.reset()};
+$('submissionSubject').onchange=renderTaskOptions;
+function renderTaskOptions(){let s=$('submissionSubject').value;let a=data.daily.filter(x=>x.subject===s);$('submissionTask').innerHTML=a.map((x,i)=>`<option value="${esc(x.title)}">${esc(x.title)} (${esc(x.date)})</option>`).join('');if(!a.length)$('submissionTask').innerHTML='<option value="">تکلیفی برای این درس نیست</option>'}
+$('submissionForm').onsubmit=e=>{e.preventDefault();if(!$('submissionTask').value){show('studentMsg','برای این درس هنوز تکلیفی ثبت نشده است.');return}data.submissions.unshift({name:$('studentName').value,group:$('studentGroup').value,subject:$('submissionSubject').value,task:$('submissionTask').value,text:$('submissionText').value});save();show('studentMsg','پاسخ به‌صورت نمایشی برای سرگروه ثبت شد.');$('submissionText').value=''};
+$('leaderGroup').oninput=renderLeader;
+function renderLeader(){let g=$('leaderGroup').value.trim(),a=data.submissions.filter(x=>x.group===g);$('leaderItems').innerHTML=a.length?a.map(x=>`<div class="item"><b>${esc(x.name)} — ${esc(x.subject)}</b><p>${esc(x.task)}</p><small>${esc(x.text)}</small></div>`).join(''):'<p class="muted">با وارد کردن نام گروه، پاسخ‌های اعضا نمایش داده می‌شود.</p>'}
+$('reportBtn').onclick=()=>{let g=$('leaderGroup').value.trim();if(!g){show('leaderMsg','نام گروه را وارد کن.');return}let a=data.submissions.filter(x=>x.group===g);data.reports.push({group:g,summary:a.map(x=>`${x.name} | ${x.subject} | ${x.task}`).join(' ؛ ')||'هنوز پاسخی ثبت نشده است.'});save();show('leaderMsg','گزارش نمایشی برای معلم ثبت شد.')};
+function render(){let all=[...data.daily.map(x=>`<div class="item"><span class="badge">تکلیف روزانه</span> <b>${esc(x.subject)} — ${esc(x.title)}</b><p>${esc(x.desc)}</p><small>${esc(x.date)}</small></div>`),...data.questions.map(x=>`<div class="item"><span class="badge">نمونه‌سؤال</span> <b>${esc(x.subject)} — ${esc(x.title)}</b><p>${esc(x.text)}</p></div>`)];$('allContent').innerHTML=all.join('')||'هنوز محتوایی منتشر نشده است.';$('dailyList').innerHTML=data.daily.map(x=>`<div class="item"><b>${esc(x.subject)} — ${esc(x.title)}</b><p>${esc(x.desc)}</p><small>${esc(x.date)}</small></div>`).join('')||'<p class="muted">تکلیفی ثبت نشده است.</p>';$('questionList').innerHTML=data.questions.map(x=>`<div class="item"><b>${esc(x.subject)} — ${esc(x.title)}</b><p>${esc(x.text)}</p></div>`).join('')||'<p class="muted">نمونه‌سؤالی ثبت نشده است.</p>';renderTaskOptions();renderLeader()}
+render();
+</script></body></html>
