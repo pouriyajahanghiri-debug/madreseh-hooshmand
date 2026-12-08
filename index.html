@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدرسه هوشمند | پایه هفتم</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><h1>مدرسه هوشمند</h1><p>سامانه تکالیف و ارتباط آموزشی پایه هفتم</p></div><span class="tag">۲۹ دانش‌آموز</span></header>
+<main>
+<section class="panel">
+<h2>ورود به سامانه</h2>
+<p class="muted">این بسته، پوسته اولیه سامانه است. ورود واقعی و ذخیره مشترک اطلاعات پس از اتصال سرویس پایگاه داده فعال می‌شود.</p>
+<label>نام کاربری<input id="username" autocomplete="username" placeholder="نام کاربری"></label>
+<label>رمز عبور<input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور"></label>
+<label>نقش
+<select id="role"><option value="teacher">معلم</option><option value="student">دانش‌آموز</option><option value="leader">سرگروه</option></select></label>
+<button id="login">ورود نمایشی</button><p id="message" class="muted" aria-live="polite"></p>
+</section>
+<section class="panel">
+<h2>درس‌ها</h2><div class="subjects">
+<div>ریاضی</div><div>علوم</div><div>مطالعات اجتماعی</div><div>عربی</div>
+<div>از من تا خدا</div><div>فارسی</div><div>زبان انگلیسی</div><div>نگارش</div>
+</div>
+</section>
+<section class="panel">
+<h2>امکانات سامانه نهایی</h2>
+<ul><li>گروه‌بندی مستقل توسط هر معلم</li><li>ثبت تکالیف روزانه و نمونه‌سؤال</li><li>ارسال پاسخ و فایل توسط دانش‌آموز</li><li>بررسی سرگروه و گزارش به معلم</li><li>گزارش وضعیت تحویل تکالیف</li></ul>
+</section>
+</main>
+<footer>نسخه اولیه طراحی — برای استفاده واقعی باید احراز هویت و پایگاه داده آنلاین متصل شود.</footer>
+<script src="app.js"></script>
+</body></html>
